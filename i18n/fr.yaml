@@ -1,0 +1,23 @@
+# French UI strings for hugo-book.
+- id: Search
+  translation: Rechercher
+- id: "Edit this page"
+  translation: Modifier cette page
+- id: "Last modified by"
+  translation: Dernière modification par
+- id: "Last modified on"
+  translation: Dernière modification le
+- id: Categories
+  translation: Catégories
+- id: Tags
+  translation: Étiquettes
+- id: "Open menu"
+  translation: Ouvrir le menu
+- id: "Close menu"
+  translation: Fermer le menu
+- id: "Toggle menu"
+  translation: Afficher / masquer le menu
+- id: "Toggle table of contents"
+  translation: Afficher / masquer le sommaire
+- id: bookSearchConfig
+  translation: '{ cache: true }'

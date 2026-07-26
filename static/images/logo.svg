@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Minimal SVG logo for the Islamic Encyclopedia.
+  Replaces the missing /images/logo.svg referenced in hugo.toml.
+  Renders an open-book glyph with the Arabic baseline name.
+  Style is intentionally neutral so it sits well on light + dark themes.
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64"
+     width="64" height="64"
+     role="img"
+     aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">Islamic Encyclopedia logo</title>
+  <desc id="logoDesc">An open book with Arabic-baselined monogram, on a rounded emerald field.</desc>
+
+  <rect width="64" height="64" rx="10" fill="#0f7a4a"/>
+
+  <!-- Open book -->
+  <path d="M10 18 L30 22 L30 50 L10 46 Z" fill="#ffffff"/>
+  <path d="M54 18 L34 22 L34 50 L54 46 Z" fill="#ffffff"/>
+  <line x1="32" y1="22" x2="32" y2="50" stroke="#0f7a4a" stroke-width="1.5"/>
+
+  <!-- Spine lines (paragraph hints) -->
+  <line x1="14" y1="26" x2="26" y2="29" stroke="#0f7a4a" stroke-width="1" opacity="0.55"/>
+  <line x1="14" y1="32" x2="26" y2="35" stroke="#0f7a4a" stroke-width="1" opacity="0.55"/>
+  <line x1="14" y1="38" x2="26" y2="41" stroke="#0f7a4a" stroke-width="1" opacity="0.55"/>
+
+  <line x1="38" y1="29" x2="50" y2="26" stroke="#0f7a4a" stroke-width="1" opacity="0.55"/>
+  <line x1="38" y1="35" x2="50" y2="32" stroke="#0f7a4a" stroke-width="1" opacity="0.55"/>
+  <line x1="38" y1="41" x2="50" y2="38" stroke="#0f7a4a" stroke-width="1" opacity="0.55"/>
+</svg>

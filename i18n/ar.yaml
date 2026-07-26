@@ -1,0 +1,25 @@
+# Arabic UI strings for hugo-book.
+# Keys mirror themes/hugo-book/i18n/*.yaml so that any future theme key
+# can be added here without touching templates.
+- id: Search
+  translation: بحث
+- id: "Edit this page"
+  translation: تعديل هذه الصفحة
+- id: "Last modified by"
+  translation: آخر تعديل بواسطة
+- id: "Last modified on"
+  translation: آخر تعديل في
+- id: Categories
+  translation: التصنيفات
+- id: Tags
+  translation: الوسوم
+- id: "Open menu"
+  translation: افتح القائمة
+- id: "Close menu"
+  translation: أغلق القائمة
+- id: "Toggle menu"
+  translation: تبديل القائمة
+- id: "Toggle table of contents"
+  translation: تبديل جدول المحتويات
+- id: bookSearchConfig
+  translation: '{ cache: true, encode: false, rtl: true, split: /\s+/, tokenize: "forward"}'

@@ -1,0 +1,23 @@
+# Urdu UI strings for hugo-book.
+- id: Search
+  translation: تلاش
+- id: "Edit this page"
+  translation: اس صفحے میں ترمیم کریں
+- id: "Last modified by"
+  translation: آخری ترمیم کنندہ
+- id: "Last modified on"
+  translation: آخری ترمیم
+- id: Categories
+  translation: زمرے
+- id: Tags
+  translation: ٹیگز
+- id: "Open menu"
+  translation: مینو کھولیں
+- id: "Close menu"
+  translation: مینو بند کریں
+- id: "Toggle menu"
+  translation: مینو دکھائیں / چھپائیں
+- id: "Toggle table of contents"
+  translation: فہرست دکھائیں / چھپائیں
+- id: bookSearchConfig
+  translation: '{ cache: true, encode: false, rtl: true, split: /\s+/, tokenize: "forward"}'

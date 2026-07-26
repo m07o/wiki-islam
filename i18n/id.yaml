@@ -1,0 +1,23 @@
+# Indonesian UI strings for hugo-book.
+- id: Search
+  translation: Cari
+- id: "Edit this page"
+  translation: Sunting halaman ini
+- id: "Last modified by"
+  translation: Terakhir disunting oleh
+- id: "Last modified on"
+  translation: Terakhir disunting pada
+- id: Categories
+  translation: Kategori
+- id: Tags
+  translation: Tag
+- id: "Open menu"
+  translation: Buka menu
+- id: "Close menu"
+  translation: Tutup menu
+- id: "Toggle menu"
+  translation: Tampilkan / sembunyikan menu
+- id: "Toggle table of contents"
+  translation: Tampilkan / sembunyikan daftar isi
+- id: bookSearchConfig
+  translation: '{ cache: true }'

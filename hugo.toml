@@ -1,9 +1,11 @@
 baseURL = "https://yourusername.github.io/islamic-encyclopedia/"
-languageCode = "ar"
 defaultContentLanguage = "ar"
 title = "موسوعة الإسلام"
 theme = "hugo-book"
 
+# ----------------------------------------------------------------------------
+# Site params
+# ----------------------------------------------------------------------------
 [params]
   BookAuthor = "موسوعة الإسلام"
   BookDescription = "موسوعة شاملة عن الإسلام - بدايات الإسلام، السيرة النبوية، القرآن، الخلفاء، الفتوحات، والعلوم الشرعية"
@@ -18,9 +20,14 @@ theme = "hugo-book"
   BookPageRef = "ref"
   BookIcon = "📚"
   BookLogo = "/images/logo.svg"
-  BookFavicon = "/images/favicon.ico"
+  # SVG favicon — modern browsers render it directly and the file is plain-text in git.
+  # If a .ico is required later, generate one via `magick convert favicon.svg favicon.ico`.
+  BookFavicon = "/images/favicon.svg"
   BookTheme = "light"
-  BookLanguages = ["ar", "en"]
+  # Five languages per docs/POLICY_PARALLEL_CONTENT.md sec. 2
+  BookLanguages = ["ar", "en", "fr", "id", "ur"]
+  # SEO: index, follow by default. Page-level `robotsNoIndex` front-matter overrides.
+  BookRobots = "index, follow"
   DefaultLanguage = "ar"
   ShowReadingTime = true
   ShowWordCount = true
@@ -29,31 +36,74 @@ theme = "hugo-book"
   TableOfContentsMinLevel = 2
   TableOfContentsMaxLevel = 4
 
+# ----------------------------------------------------------------------------
+# Languages — locale / label / direction replace the deprecated
+#   languageCode / languageName / languageDirection keys (Hugo >= 0.158.0).
+# ----------------------------------------------------------------------------
 [languages]
   [languages.ar]
-    languageName = "العربية"
-    weight = 1
+    locale   = "ar"
+    label    = "العربية"
+    weight   = 1
     contentDir = "content/ar"
-    languageCode = "ar"
-    languageDirection = "rtl"
-    title = "موسوعة الإسلام"
+    direction  = "rtl"
+    title    = "موسوعة الإسلام"
     [languages.ar.params]
-      BookAuthor = "موسوعة الإسلام"
+      BookAuthor      = "موسوعة الإسلام"
       BookDescription = "موسوعة شاملة عن الإسلام"
-      BookRepo = "https://github.com/yourusername/islamic-encyclopedia"
-  
-  [languages.en]
-    languageName = "English"
-    weight = 2
-    contentDir = "content/en"
-    languageCode = "en"
-    languageDirection = "ltr"
-    title = "Islamic Encyclopedia"
-    [languages.en.params]
-      BookAuthor = "Islamic Encyclopedia"
-      BookDescription = "Comprehensive encyclopedia about Islam"
-      BookRepo = "https://github.com/yourusername/islamic-encyclopedia"
+      BookRepo        = "https://github.com/yourusername/islamic-encyclopedia"
 
+  [languages.en]
+    locale   = "en"
+    label    = "English"
+    weight   = 2
+    contentDir = "content/en"
+    direction  = "ltr"
+    title    = "Islamic Encyclopedia"
+    [languages.en.params]
+      BookAuthor      = "Islamic Encyclopedia"
+      BookDescription = "Comprehensive encyclopedia about Islam"
+      BookRepo        = "https://github.com/yourusername/islamic-encyclopedia"
+
+  [languages.fr]
+    locale   = "fr"
+    label    = "Français"
+    weight   = 3
+    contentDir = "content/fr"
+    direction  = "ltr"
+    title    = "Encyclopédie de l'Islam"
+    [languages.fr.params]
+      BookAuthor      = "Encyclopédie de l'Islam"
+      BookDescription = "Encyclopédie complète sur l'Islam"
+      BookRepo        = "https://github.com/yourusername/islamic-encyclopedia"
+
+  [languages.id]
+    locale   = "id"
+    label    = "Bahasa Indonesia"
+    weight   = 4
+    contentDir = "content/id"
+    direction  = "ltr"
+    title    = "Ensiklopedia Islam"
+    [languages.id.params]
+      BookAuthor      = "Ensiklopedia Islam"
+      BookDescription = "Ensiklopedia lengkap tentang Islam"
+      BookRepo        = "https://github.com/yourusername/islamic-encyclopedia"
+
+  [languages.ur]
+    locale   = "ur"
+    label    = "اردو"
+    weight   = 5
+    contentDir = "content/ur"
+    direction  = "rtl"
+    title    = "اسلامی انسائیکلوپیڈیا"
+    [languages.ur.params]
+      BookAuthor      = "اسلامی انسائیکلوپیڈیا"
+      BookDescription = "اسلام کے بارے میں مکمل انسائیکلوپیڈیا"
+      BookRepo        = "https://github.com/yourusername/islamic-encyclopedia"
+
+# ----------------------------------------------------------------------------
+# Markup
+# ----------------------------------------------------------------------------
 [markup]
   [markup.goldmark]
     [markup.goldmark.renderer]
@@ -70,20 +120,27 @@ theme = "hugo-book"
     noClasses = false
     style = "github"
 
+# ----------------------------------------------------------------------------
+# Outputs — RSS + JSON are required for hugo-book search index.
+# ----------------------------------------------------------------------------
 [outputs]
-  home = ["HTML", "RSS", "JSON"]
-  page = ["HTML"]
+  home  = ["HTML", "RSS", "JSON"]
+  page  = ["HTML"]
+  section = ["HTML", "RSS"]
 
+# ----------------------------------------------------------------------------
+# Taxonomies / sitemap / build
+# ----------------------------------------------------------------------------
 [taxonomies]
   category = "categories"
-  tag = "tags"
-  author = "authors"
+  tag      = "tags"
+  author   = "authors"
 
 [sitemap]
   changefreq = "weekly"
-  priority = 0.7
-  filename = "sitemap.xml"
+  priority   = 0.7
+  filename   = "sitemap.xml"
 
 [build]
-  writeStats = true
-  useResourceCacheWhen = "fallback"
+  writeStats              = true
+  useResourceCacheWhen    = "fallback"

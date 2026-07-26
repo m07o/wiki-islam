@@ -1,0 +1,32 @@
+{{/*
+  Override: layouts/index.html
+  Why:     hugo-book ships no layouts/home.html fallback. Hugo emits
+           "found no layout file for kind: home" when [outputs].home
+           lists JSON. We register the canonical entry so that warning
+           goes away AND the home kind gets a proper <main> wrapper that
+           inherits the theme's book layout (sidebar + TOC + chrome).
+
+  Layout lookup: kind=home, output=HTML -> layouts/index.html
+  (See: https://gohugo.io/templates/lookup-order/)
+*/}}
+
+{{ define "main" }}
+  <article class="markdown book-article book-home">
+    <header class="book-home-header">
+      <h1>{{ partial "docs/title" . }}</h1>
+      {{ with .Description }}
+        <p class="book-home-description">{{ . }}</p>
+      {{ end }}
+    </header>
+
+    <section class="book-home-content">
+      {{- .Content -}}
+    </section>
+
+    <footer class="book-home-footer">
+      {{ partial "docs/footer" . }}
+    </footer>
+  </article>
+{{ end }}
+
+{{/* Inherit the base template (baseof.html) and override #main only. */}}

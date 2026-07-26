@@ -1,0 +1,25 @@
+# English UI strings for hugo-book.
+# Kept as an explicit override (theme ships its own) so that future
+# additions here win over the theme's file via Hugo's lookup order.
+- id: Search
+  translation: Search
+- id: "Edit this page"
+  translation: "Edit this page"
+- id: "Last modified by"
+  translation: "Last modified by"
+- id: "Last modified on"
+  translation: "Last modified on"
+- id: Categories
+  translation: Categories
+- id: Tags
+  translation: Tags
+- id: "Open menu"
+  translation: "Open menu"
+- id: "Close menu"
+  translation: "Close menu"
+- id: "Toggle menu"
+  translation: "Toggle menu"
+- id: "Toggle table of contents"
+  translation: "Toggle table of contents"
+- id: bookSearchConfig
+  translation: '{ cache: true }'

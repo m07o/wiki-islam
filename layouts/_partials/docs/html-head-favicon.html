@@ -1,0 +1,11 @@
+{{/*
+  Override of themes/hugo-book/.../html-head-favicon.html.
+  Emits both an SVG favicon link (modern) and a PNG/ICO fallback.
+*/}}
+{{- $favicon := .Site.Params.BookFavicon | default "favicon.png" -}}
+{{- $ext := lower (path.Ext $favicon) -}}
+{{- if eq $ext ".svg" -}}
+<link rel="icon" type="image/svg+xml" href="{{ $favicon | relURL }}">
+{{- else -}}
+<link rel="icon" href="{{ $favicon | relURL }}">
+{{- end -}}
