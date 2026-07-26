@@ -1,0 +1,89 @@
+baseURL = "https://yourusername.github.io/islamic-encyclopedia/"
+languageCode = "ar"
+defaultContentLanguage = "ar"
+title = "موسوعة الإسلام"
+theme = "hugo-book"
+
+[params]
+  BookAuthor = "موسوعة الإسلام"
+  BookDescription = "موسوعة شاملة عن الإسلام - بدايات الإسلام، السيرة النبوية، القرآن، الخلفاء، الفتوحات، والعلوم الشرعية"
+  BookRepo = "https://github.com/yourusername/islamic-encyclopedia"
+  BookEditPath = "edit/main/content"
+  BookComments = false
+  BookSearch = true
+  BookToC = true
+  BookSection = "menu"
+  BookMenuBundle = "/menu"
+  BookContentType = "docs"
+  BookPageRef = "ref"
+  BookIcon = "📚"
+  BookLogo = "/images/logo.svg"
+  BookFavicon = "/images/favicon.ico"
+  BookTheme = "light"
+  BookLanguages = ["ar", "en"]
+  DefaultLanguage = "ar"
+  ShowReadingTime = true
+  ShowWordCount = true
+  ShowLastMod = true
+  ShowTableOfContents = true
+  TableOfContentsMinLevel = 2
+  TableOfContentsMaxLevel = 4
+
+[languages]
+  [languages.ar]
+    languageName = "العربية"
+    weight = 1
+    contentDir = "content/ar"
+    languageCode = "ar"
+    languageDirection = "rtl"
+    title = "موسوعة الإسلام"
+    [languages.ar.params]
+      BookAuthor = "موسوعة الإسلام"
+      BookDescription = "موسوعة شاملة عن الإسلام"
+      BookRepo = "https://github.com/yourusername/islamic-encyclopedia"
+  
+  [languages.en]
+    languageName = "English"
+    weight = 2
+    contentDir = "content/en"
+    languageCode = "en"
+    languageDirection = "ltr"
+    title = "Islamic Encyclopedia"
+    [languages.en.params]
+      BookAuthor = "Islamic Encyclopedia"
+      BookDescription = "Comprehensive encyclopedia about Islam"
+      BookRepo = "https://github.com/yourusername/islamic-encyclopedia"
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = true
+    lineNos = true
+    lineNumbersInTable = true
+    noClasses = false
+    style = "github"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  page = ["HTML"]
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  author = "authors"
+
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.7
+  filename = "sitemap.xml"
+
+[build]
+  writeStats = true
+  useResourceCacheWhen = "fallback"
