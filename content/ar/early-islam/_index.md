@@ -14,9 +14,9 @@ menu:
 
 ## المقالات
 
-- [مولد النبي ﷺ ومكة المكرمة](/ar/early-islam/prophet-birth-makkah/)
-- [البعثة والوحي](/ar/early-islam/mission-revelation/)
-- [الهجرة إلى المدينة المنورة](/ar/early-islam/migration-madinah/)
+- [مولد النبي ﷺ ومكة المكرمة](/ar/early-islam/birth-of-prophet/)
+- [البعثة والوحي](/ar/early-islam/mission-and-revelation/)
+- [الهجرة إلى المدينة المنورة](/ar/early-islam/migration-to-madinah/)
 - [الغزوات والسرايا](/ar/early-islam/battles-expeditions/)
 - [فتح مكة](/ar/early-islam/conquest-makkah/)
 - [حجة الوداع](/ar/early-islam/farewell-pilgrimage/)

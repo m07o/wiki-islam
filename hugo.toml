@@ -1,4 +1,4 @@
-baseURL = "https://yourusername.github.io/islamic-encyclopedia/"
+baseURL = "http://localhost:1313/islamic-encyclopedia/"
 defaultContentLanguage = "ar"
 title = "موسوعة الإسلام"
 theme = "hugo-book"
@@ -14,7 +14,7 @@ theme = "hugo-book"
   BookComments = false
   BookSearch = true
   BookToC = true
-  BookSection = "menu"
+  BookSection = "*"
   BookMenuBundle = "/menu"
   BookContentType = "docs"
   BookPageRef = "ref"
@@ -144,3 +144,14 @@ theme = "hugo-book"
 [build]
   writeStats              = true
   useResourceCacheWhen    = "fallback"
+
+# ----------------------------------------------------------------------------
+# Exclude unused theme static assets from the build output.
+# Saves ~4.8 MB of dead weight (mermaid.min.js, katex/, asciinema/)
+# that the theme ships but this site never references.
+# Hugo's `ignoreFiles` filters content files; for static assets we use
+# a post-build cleanup (`scripts/clean-output.ps1`) instead, because Hugo
+# copies theme static/ files unconditionally when no project file shadows
+# them.
+# ----------------------------------------------------------------------------
+ignoreFiles = ["mermaid.min.js", "^katex/", "^asciinema/"]

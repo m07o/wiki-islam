@@ -1,0 +1,84 @@
+{{/*
+  Partial: layouts/_partials/docs/jsonld.html
+  Purpose : Emit a per-page <script type="application/ld+json"> with
+            Schema.org structured data. Helps Google build rich results
+            (article snippets, Knowledge Panel hints, sitelinks).
+
+            The schema adapts to page kind:
+              - home  → WebSite + Organization (entity-level)
+              - section → CollectionPage (list of articles in that topic)
+              - page  → Article (single article)
+
+            Usage:
+              {{ partial "docs/jsonld" (dict "page" . "locale" "ar_AR") }}
+
+            Output is minified; safely embedded via safeJS.
+*/}}
+
+{{- $page   := .page -}}
+{{- $locale := .locale | default "en_US" -}}
+{{- $isHome := eq $page.Kind "home" -}}
+{{- $isSection := eq $page.Kind "section" -}}
+{{- $isPage := eq $page.Kind "page" -}}
+
+{{- /* Build schema in a $schema variable as a dict */ -}}
+{{- $schema := dict
+  "@context" "https://schema.org"
+  "inLanguage" (replace $locale "_" "-")
+-}}
+
+{{- if $isHome -}}
+  {{- $schema = merge $schema (dict
+      "@type" "WebSite"
+      "name" $page.Site.Title
+      "description" (or $page.Site.Params.BookDescription "An open-source Islamic encyclopedia.")
+      "url" $page.Site.BaseURL
+      "publisher" (dict
+        "@type" "Organization"
+        "name" $page.Site.Title
+        "logo" (dict "@type" "ImageObject" "url" $page.Site.Params.BookLogo | default "")
+      )
+      "potentialAction" (dict
+        "@type" "SearchAction"
+        "target" (printf "%ssearch/?q={search_term_string}" $page.Site.BaseURL)
+        "query-input" "required name=search_term_string"
+      )
+    )
+  -}}
+{{- else if $isSection -}}
+  {{- $schema = merge $schema (dict
+      "@type" "CollectionPage"
+      "name" $page.Title
+      "description" (or $page.Description $page.Summary | plainify | htmlUnescape | chomp)
+      "url" $page.Permalink
+      "isPartOf" (dict "@type" "WebSite" "name" $page.Site.Title "url" $page.Site.BaseURL)
+    )
+  -}}
+{{- else -}}
+  {{- /* Default: Article */ -}}
+  {{- $schema = merge $schema (dict
+      "@type" "Article"
+      "headline" $page.Title
+      "description" (or $page.Description $page.Summary | plainify | htmlUnescape | chomp)
+      "url" $page.Permalink
+      "datePublished" ($page.PublishDate.Format "2006-01-02T15:04:05Z07:00")
+      "dateModified" ($page.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+      "isPartOf" (dict "@type" "WebSite" "name" $page.Site.Title "url" $page.Site.BaseURL)
+      "author" (dict
+        "@type" "Organization"
+        "name" ($page.Site.Params.BookAuthor | default $page.Site.Title)
+      )
+      "publisher" (dict
+        "@type" "Organization"
+        "name" $page.Site.Title
+      )
+    )
+  -}}
+  {{- with $page.Params.image }}
+    {{- $schema = merge $schema (dict "image" (dict "@type" "ImageObject" "url" . | absURL)) -}}
+  {{- end -}}
+{{- end -}}
+
+<script type="application/ld+json">
+{{ $schema | jsonify }}
+</script>

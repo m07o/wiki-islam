@@ -1,32 +1,38 @@
 {{/*
   Override: layouts/index.html
-  Why:     hugo-book ships no layouts/home.html fallback. Hugo emits
-           "found no layout file for kind: home" when [outputs].home
-           lists JSON. We register the canonical entry so that warning
-           goes away AND the home kind gets a proper <main> wrapper that
-           inherits the theme's book layout (sidebar + TOC + chrome).
-
-  Layout lookup: kind=home, output=HTML -> layouts/index.html
-  (See: https://gohugo.io/templates/lookup-order/)
+  Purpose : Wikipedia-style home card-grid. Lists every section landing
+            like en.wikipedia.org/wiki/Islam. Replaces the textbook "row
+            of icons" the theme would otherwise render.
 */}}
 
 {{ define "main" }}
-  <article class="markdown book-article book-home">
-    <header class="book-home-header">
-      <h1>{{ partial "docs/title" . }}</h1>
-      {{ with .Description }}
-        <p class="book-home-description">{{ . }}</p>
-      {{ end }}
-    </header>
+<article class="wiki-article">
+  <header class="wiki-article-header">
+    <h1 class="wiki-article-title">{{ partial "docs/title" . }}</h1>
+    {{ with .Description }}
+    <p class="wiki-article-lead">{{ . }}</p>
+    {{ end }}
+  </header>
 
-    <section class="book-home-content">
-      {{- .Content -}}
-    </section>
+  {{- $sections := where .Site.Sections "Permalink" "!=" "" -}}
 
-    <footer class="book-home-footer">
-      {{ partial "docs/footer" . }}
-    </footer>
-  </article>
+  <section class="wiki-card-grid wiki-card-grid--large" aria-label="Sections">
+    {{- range $sections }}
+    <a class="wiki-card" href="{{ .RelPermalink }}">
+      <h2 class="wiki-card-title">{{ partial "docs/title" . }}</h2>
+      <p class="wiki-card-snippet">{{ .Description | default (.Plain | plainify | truncate 140) | safeHTML }}</p>
+      <small class="wiki-card-meta">{{ len .Pages }} {{ i18n "wiki.articles.count" }}</small>
+    </a>
+    {{- end }}
+  </section>
+
+  <section class="wiki-recent" aria-label="{{ i18n "wiki.recent.title" }}">
+    <h2>{{ i18n "wiki.recent.title" }}</h2>
+    <ul>
+      {{- range first 8 (where .Site.RegularPages "Kind" "page") }}
+      <li><a href="{{ .RelPermalink }}">{{ partial "docs/title" . }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+</article>
 {{ end }}
-
-{{/* Inherit the base template (baseof.html) and override #main only. */}}

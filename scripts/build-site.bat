@@ -120,6 +120,12 @@ if not "%RC%"=="0" (
 )
 
 REM ---------------------------------------------------------------------------
+REM Post-build cleanup: drop unused theme static assets (mermaid/katex/asciinema)
+REM that Hugo copies unconditionally. Saves ~4.5 MB.
+REM ---------------------------------------------------------------------------
+powershell -NoProfile -ExecutionPolicy Bypass -File "%PROJECT_ROOT%\scripts\clean-output.ps1" -PublicDir "%PROJECT_ROOT%\public"
+
+REM ---------------------------------------------------------------------------
 REM Smoke summary: size + top-level tree of public/.
 REM ---------------------------------------------------------------------------
 echo.

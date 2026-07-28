@@ -147,11 +147,10 @@ menu:
 
 ## 🔗 صفحات ذات صلة
 
-- [السيرة النبوية التفصيلية](/ar/seerah/)
+- [السيرة النبوية التفصيلية](/ar/seerah/prophets-biography-prophet-muhammad/)
 - [الخلفاء الراشدون](/ar/rashidun-caliphs/)
-- [الفتوحات الإسلامية](/ar/islamic-conquests/)
-- [العلماء والمحدثون](/ar/scholars/)
-- [مصطلحات إسلامية](/ar/glossary/)
+- [القرآن الكريم](/ar/quran/)
+- [علوم القرآن](/ar/islamic-sciences/)
 
 ---
 

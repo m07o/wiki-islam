@@ -105,6 +105,9 @@ if not "%BUILD_RC%"=="0" (
     exit /b %BUILD_RC%
 )
 
+REM Post-build cleanup: drop unused theme static assets (saves ~4.5 MB).
+powershell -NoProfile -ExecutionPolicy Bypass -File "%PROJECT_ROOT%\scripts\clean-output.ps1" -PublicDir "%PROJECT_ROOT%\public"
+
 echo.
 echo [preview-prod] Build OK. Starting preview server on http://localhost:1515/
 echo [preview-prod] Press Ctrl+C to stop.

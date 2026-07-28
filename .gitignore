@@ -10,6 +10,10 @@ hugo_build.lock
 .tools/
 .hugo_build.lock
 
+# Hermes / ZCode CLI caches (personal, not part of project)
+.hermes/
+.zcode/
+
 # OS
 .DS_Store
 Thumbs.db

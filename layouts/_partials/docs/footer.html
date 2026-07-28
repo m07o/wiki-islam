@@ -1,0 +1,97 @@
+{{/*
+  Override: layouts/_partials/docs/footer.html
+  Purpose : Wikipedia-style multi-column site footer. White background,
+            gray text, internal links grouped under thematic columns. Replaces
+            hugo-book's flex-wrapped two-line footer with a 4-column grid.
+
+            Columns:
+              The Project | Languages | Tools | About
+
+            All links go to internal pages that exist in the repo (no
+            dangling links). External links use target=_blank rel=noopener.
+*/}}
+
+{{- /* i18n strings */ -}}
+{{- $homeLabel     := i18n "wiki.footer.home" | default "Home" -}}
+{{- $sectionsLabel := i18n "wiki.footer.sections" | default "All Sections" -}}
+{{- $searchLabel   := i18n "wiki.footer.search" | default "Search" -}}
+{{- $copyrightTag  := i18n "wiki.copyright.tag" | default "Open content" -}}
+
+<footer class="wiki-footer" role="contentinfo">
+  <div class="wiki-footer-inner">
+
+    {{- /* Column 1 — The Project */ -}}
+    <section class="wiki-footer-col" aria-labelledby="wiki-footer-project">
+      <h2 class="wiki-footer-heading" id="wiki-footer-project">
+        {{- if eq .Site.Language.Locale "ar" -}}المشروع
+        {{- else if eq .Site.Language.Locale "fr" -}}Le Projet
+        {{- else if eq .Site.Language.Locale "id" -}}Proyek
+        {{- else if eq .Site.Language.Locale "ur" -}}پروجیکٹ
+        {{- else -}}The Project
+        {{- end -}}
+      </h2>
+      <ul>
+        <li><a href="{{ "/" | relLangURL }}">{{ $homeLabel }}</a></li>
+        <li><a href="/menu/">{{ $sectionsLabel }}</a></li>
+        <li><a href="/search/">{{ $searchLabel }}</a></li>
+      </ul>
+    </section>
+
+    {{- /* Column 2 — Languages */ -}}
+    <section class="wiki-footer-col" aria-labelledby="wiki-footer-langs">
+      <h2 class="wiki-footer-heading" id="wiki-footer-langs">
+        {{- if eq .Site.Language.Locale "ar" -}}اللغات
+        {{- else if eq .Site.Language.Locale "fr" -}}Langues
+        {{- else if eq .Site.Language.Locale "id" -}}Bahasa
+        {{- else if eq .Site.Language.Locale "ur" -}}زبانیں
+        {{- else -}}Languages
+        {{- end -}}
+      </h2>
+      <ul>
+        {{- range .Site.Languages }}
+          {{- if not (eq .Locale $.Site.Language.Locale) }}
+        <li lang="{{ .Locale }}" dir="{{ or .Direction "ltr" }}">
+          <a href="{{ . | printf "/%s/" | absURL }}">{{ .Label }}</a>
+        </li>
+          {{- end }}
+        {{- end }}
+      </ul>
+    </section>
+
+    {{- /* Column 3 — Tools */ -}}
+    <section class="wiki-footer-col" aria-labelledby="wiki-footer-tools">
+      <h2 class="wiki-footer-heading" id="wiki-footer-tools">
+        {{- if eq .Site.Language.Locale "ar" -}}أدوات
+        {{- else if eq .Site.Language.Locale "fr" -}}Outils
+        {{- else if eq .Site.Language.Locale "id" -}}Alat
+        {{- else if eq .Site.Language.Locale "ur" -}}اوزار
+        {{- else -}}Tools
+        {{- end -}}
+      </h2>
+      <ul>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+        <li><a href="/index.xml">RSS</a></li>
+        <li><a href="{{ .Site.Params.BookRepo | default "https://github.com" }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </section>
+
+    {{- /* Column 4 — About */ -}}
+    <section class="wiki-footer-col" aria-labelledby="wiki-footer-about">
+      <h2 class="wiki-footer-heading" id="wiki-footer-about">
+        {{- if eq .Site.Language.Locale "ar" -}}عن الموسوعة
+        {{- else if eq .Site.Language.Locale "fr" -}}À Propos
+        {{- else if eq .Site.Language.Locale "id" -}}Tentang
+        {{- else if eq .Site.Language.Locale "ur" -}}متعلق
+        {{- else -}}About
+        {{- end -}}
+      </h2>
+      <ul>
+        <li>{{ .Site.Params.BookDescription | default (printf "An open-source Islamic encyclopedia.") }}</li>
+        {{- with .Site.Params.BookAuthor }}<li><small>© {{ . }} · {{ $copyrightTag }}</small></li>{{- end }}
+      </ul>
+    </section>
+
+  </div>
+</footer>
+
+{{ partial "docs/prev-next" . }}

@@ -2,6 +2,32 @@
 title: "The Mission and Revelation"
 weight: 2
 bookToc: true
+inbox:
+  infobox_name: "The Mission and Revelation"
+  date: "Laylat al-Qadr, Ramadan, 610 CE (Year 40 of Prophet ﷺ)"
+  location: "Cave of Hira, Jabal al-Nur, Makkah"
+  era: "Beginning of Prophetic mission (13 years in Makkah)"
+  key_figures:
+    - "Jibril (Gabriel) - Angel of Revelation"
+    - "Khadijah bint Khuwaylid (first believer)"
+    - "Ali ibn Abi Talib (first youth)"
+    - "Abu Bakr as-Siddiq (first free man)"
+    - "Zayd ibn Harithah (first freed slave)"
+  key_events:
+    - "First verses revealed: Surah Al-Alaq (96:1-5)"
+    - "Secret Dawah (3 years) at Dar al-Arqam"
+    - "Public call and persecution"
+    - "Isra and Mi'raj (Year 12 of Mission)"
+  primary_sources:
+    - "The Quran (Surah Al-Alaq 96:1-5, Al-Muzzammil 73:1-4)"
+    - "Sahih al-Bukhari (Book of Revelation)"
+    - "Sahih Muslim"
+    - "Sirah Ibn Hisham"
+  see_also:
+    - name: "Birth of the Prophet ﷺ"
+      ref: "/en/early-islam/birth-of-prophet/"
+    - name: "The Hijrah to Madinah"
+      ref: "/en/early-islam/migration-to-madinah/"
 ---
 
 # The Mission and Revelation

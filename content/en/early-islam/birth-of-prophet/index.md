@@ -2,6 +2,24 @@
 title: "Early Islam"
 weight: 1
 bookToc: true
+inbox:
+  infobox_name: "Early Islam: The Birth of the Prophet ﷺ and Makkah"
+  era: "Year of the Elephant (570-571 CE)"
+  location: "Makkah al-Mukarramah, Arabian Peninsula"
+  key_figures:
+    - "Abdullah ibn Abd al-Muttalib"
+    - "Amina bint Wahb"
+    - "Abd al-Muttalib ibn Hashim"
+  primary_sources:
+    - "The Quran (Surah Al-Fil)"
+    - "Sahih al-Bukhari"
+    - "Sahih Muslim"
+    - "Sirah Ibn Hisham"
+  see_also:
+    - name: "The Hijrah (Migration)"
+      ref: "/en/early-islam/migration-to-madinah/"
+    - name: "The Mission and Revelation"
+      ref: "/en/early-islam/mission-and-revelation/"
 ---
 
 # Early Islam: The Birth of the Prophet ﷺ and Makkah

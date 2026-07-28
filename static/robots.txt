@@ -1,0 +1,27 @@
+# robots.txt — Islamic Encyclopedia
+# Multi-language static site, allow all crawlers and point to sitemap.
+
+User-agent: *
+Allow: /
+
+# Submit sitemaps for each language. The hostname is replaced at deploy time;
+# for the local dev server we use the canonical localhost URL.
+Sitemap: http://localhost:1313/islamic-encyclopedia/sitemap.xml
+Sitemap: http://localhost:1313/islamic-encyclopedia/ar/sitemap.xml
+Sitemap: http://localhost:1313/islamic-encyclopedia/en/sitemap.xml
+Sitemap: http://localhost:1313/islamic-encyclopedia/fr/sitemap.xml
+Sitemap: http://localhost:1313/islamic-encyclopedia/id/sitemap.xml
+Sitemap: http://localhost:1313/islamic-encyclopedia/ur/sitemap.xml
+
+# AI / scraper bots — same policy (Wikipedia-style open content).
+User-agent: GPTBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Claude-Web
+Allow: /

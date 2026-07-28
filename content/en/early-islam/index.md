@@ -5,6 +5,38 @@ weight: 1
 menu:
   main:
     weight: 10
+inbox:
+  infobox_name: "Early Islam"
+  era: "570-632 CE (Prophetic era)"
+  location: "Makkah, Madinah, Arabian Peninsula"
+  key_figures:
+    - "Muhammad ﷺ (Prophet)"
+    - "Abu Bakr as-Siddiq (Caliph 1)"
+    - "Umar ibn al-Khattab (Caliph 2)"
+    - "Uthman ibn Affan (Caliph 3)"
+    - "Ali ibn Abi Talib (Caliph 4)"
+  key_events:
+    - "Birth of the Prophet ﷺ (571 CE)"
+    - "First Revelation (610 CE)"
+    - "Hijrah to Madinah (622 CE)"
+    - "Conquest of Makkah (630 CE)"
+    - "Death of the Prophet ﷺ (632 CE)"
+    - "Rashidun Caliphate (632-661 CE)"
+  primary_sources:
+    - "The Quran"
+    - "Sahih al-Bukhari"
+    - "Sahih Muslim"
+    - "Sirah Ibn Hisham"
+    - "Al-Tabari's History"
+  see_also:
+    - name: "The Prophet's Biography"
+      ref: "/en/early-islam/birth-of-prophet/"
+    - name: "The Mission and Revelation"
+      ref: "/en/early-islam/mission-and-revelation/"
+    - name: "The Hijrah to Madinah"
+      ref: "/en/early-islam/migration-to-madinah/"
+    - name: "Rashidun Caliphs"
+      ref: "/en/rashidun-caliphs/"
 ---
 
 # Early Islam
@@ -147,11 +179,11 @@ Islam is not merely a religion, but a **complete way of life** revealed by Allah
 
 ## 🔗 Related Pages
 
-- [Detailed Seerah](/en/seerah/)
-- [Rashidun Caliphs](/en/rashidun-caliphs/)
+- [Prophet's Biography](/en/early-islam/birth-of-prophet/)
+- [Mission and Revelation](/en/early-islam/mission-and-revelation/)
+- [Migration to Madinah](/en/early-islam/migration-to-madinah/)
+- [Quran Sciences](/en/quran-sciences/)
 - [Islamic Conquests](/en/islamic-conquests/)
-- [Scholars and Muhaddithun](/en/scholars/)
-- [Islamic Glossary](/en/glossary/)
 
 ---
 

@@ -1,0 +1,120 @@
+{{/*
+  Override: layouts/_partials/docs/header.html
+  Purpose : Wikipedia-style thin header. Logo + site name on the left,
+            language dropdown + dark mode toggle + search on the right.
+            Subtle bottom border.
+
+            Variables consumed:
+              .Site.Title           — site name (right of logo)
+              .Site.Params.BookLogo — optional logo path
+              .Site.Home.AllTranslations — language switcher items
+*/}}
+
+{{- $siteTitle := .Site.Title -}}
+{{- $siteLogo  := "" -}}
+{{- with .Site.Params.BookLogo }}{{ $siteLogo = . }}{{ end -}}
+
+{{- /* i18n strings */ -}}
+{{- $brandTag := i18n "wiki.brand.tagline" | default "The Free Islamic Encyclopedia" -}}
+
+<header class="wiki-topbar" dir="{{ .Site.Language.Params.direction | default "ltr" }}">
+  <div class="wiki-topbar-inner">
+
+    {{- /* Brand cluster */ -}}
+    <div class="wiki-brand">
+      {{- if $siteLogo }}
+      <img src="{{ $siteLogo }}" class="wiki-brand-logo" alt="" />
+      {{- end }}
+      <a href="{{ .Site.BaseURL | default "/" }}" class="wiki-brand-title">
+        {{- $siteTitle -}}
+      </a>
+      <span class="wiki-brand-tag">{{ $brandTag }}</span>
+    </div>
+
+    {{- /* Right cluster: language picker + dark-mode toggle + search */ -}}
+    <nav class="wiki-actions" aria-label="Site navigation">
+
+      {{- /* Language switcher */ -}}
+      {{- if gt (len .Site.Home.AllTranslations) 1 }}
+      <details class="wiki-lang-switch">
+        <summary aria-label="Change language">
+          <span class="wiki-lang-current">{{ .Site.Language.Label }}</span>
+          <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </summary>
+        <ul class="wiki-lang-menu">
+          {{- range .Site.Home.AllTranslations }}
+          <li>
+            <a href="{{ .Permalink }}"
+               hreflang="{{ .Language.Lang }}"
+               lang="{{ .Language.Lang }}">
+              {{ .Language.Label }}
+            </a>
+          </li>
+          {{- end }}
+        </ul>
+      </details>
+      {{- end }}
+
+      {{- /* Dark mode toggle */ -}}
+      <button class="wiki-theme-toggle" type="button"
+              aria-label="{{ i18n "wiki.theme.toggle" | default "Toggle theme" }}"
+              title="{{ i18n "wiki.theme.toggle" | default "Toggle theme" }}">
+        <svg class="wiki-theme-icon-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="3" fill="currentColor"/>
+          <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.4 1.4M11.55 11.55l1.4 1.4M3.05 12.95l1.4-1.4M11.55 4.45l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <svg class="wiki-theme-icon-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M14 9.5A6.5 6.5 0 0 1 6.5 2a6.5 6.5 0 1 0 7.5 7.5z" fill="currentColor"/>
+        </svg>
+      </button>
+
+      {{- /* Search box */ -}}
+      {{- if .Site.Params.BookSearch }}
+      <div class="wiki-search">
+        {{ partial "docs/search" . }}
+      </div>
+      {{- end }}
+
+    </nav>
+  </div>
+</header>
+
+{{/*
+  Dark mode bootstrap + click handler.
+  Inline script (no external request); ~30 lines.
+*/}}
+<script>
+  (function() {
+    var KEY = 'wiki-theme';
+    var root = document.documentElement;
+
+    function setTheme(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+      } else {
+        root.removeAttribute('data-theme');
+      }
+      try { localStorage.setItem(KEY, theme); } catch (e) {}
+    }
+
+    // Bootstrap: apply stored or system preference before paint
+    try {
+      var stored = localStorage.getItem(KEY);
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var initial = stored || (prefersDark ? 'dark' : 'light');
+      setTheme(initial);
+    } catch (e) {}
+
+    // Click handler — wire up after DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.querySelector('.wiki-theme-toggle');
+      if (!btn) return;
+      btn.addEventListener('click', function() {
+        var isDark = root.getAttribute('data-theme') === 'dark';
+        setTheme(isDark ? 'light' : 'dark');
+      });
+    });
+  })();
+</script>
