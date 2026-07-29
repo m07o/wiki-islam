@@ -1,0 +1,26 @@
+{{/* Footer partial */}}
+<footer class="wiki-footer" role="contentinfo">
+  <div class="wiki-footer-inner">
+    <div class="wiki-footer-content">
+      <div class="wiki-footer-brand">
+        <p class="wiki-footer-name">
+          {{ .Site.Params.siteName | default "WikiIslam" }} — {{ .Site.Params.siteTaglineAr | default "الموسوعة الإسلامية الحرة" }}
+        </p>
+        <p class="wiki-footer-copyright">
+          Content is available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer" class="wiki-footer-link">Creative Commons Attribution-ShareAlike License</a>.
+        </p>
+      </div>
+      <nav class="wiki-footer-links" aria-label="Footer navigation">
+        <a href="{{ "privacy" | relLangURL }}" class="wiki-footer-link">{{ i18n "footer.privacy" }}</a>
+        <a href="{{ "about" | relLangURL }}" class="wiki-footer-link">{{ i18n "footer.about" }}</a>
+        <a href="{{ "contact" | relLangURL }}" class="wiki-footer-link">{{ i18n "footer.contact" }}</a>
+        {{ with .Site.Params.repoURL }}
+        <a href="{{ . }}" target="_blank" rel="noopener noreferrer" class="wiki-footer-link">{{ i18n "footer.github" }}</a>
+        {{ end }}
+      </nav>
+    </div>
+    <div class="wiki-footer-disclaimer">
+      {{ i18n "footer.disclaimer" }}
+    </div>
+  </div>
+</footer>

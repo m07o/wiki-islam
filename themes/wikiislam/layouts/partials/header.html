@@ -1,0 +1,218 @@
+{{/* Header partial - Sticky topbar with logo, search, lang switcher, dark mode toggle, mobile menu */}}
+<header class="wiki-topbar" role="banner">
+  <div class="wiki-topbar-inner">
+    {{/* Mobile menu toggle */}}
+    <button
+      class="wiki-menu-toggle"
+      aria-label="{{ i18n "menu.toggle" }}"
+      aria-expanded="false"
+      aria-controls="wiki-mobile-menu"
+      onclick="toggleMobileMenu()"
+    >
+      <svg class="wiki-menu-icon-open" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"/>
+      </svg>
+      <svg class="wiki-menu-icon-close hidden" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M15 5L5 15M5 5l10 10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none"/>
+      </svg>
+    </button>
+
+    {{/* Brand / Logo */}}
+    <div class="wiki-brand">
+      <a href="{{ .Site.BaseURL | default "/" }}" class="wiki-brand-logo" aria-label="{{ .Site.Title }} - Home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+      </a>
+      <a href="{{ .Site.BaseURL | default "/" }}" class="wiki-brand-title">{{ .Site.Params.siteName | default "WikiIslam" }}</a>
+      <span class="wiki-brand-tag">{{ .Site.Params.siteTaglineAr | default "الموسوعة الإسلامية الحرة" }}</span>
+    </div>
+
+    {{/* Right actions: lang switcher, dark mode toggle, search */}}
+    <nav class="wiki-actions" aria-label="Site navigation">
+      {{/* Language Switcher */}}
+      {{ if gt (len .Site.Home.AllTranslations) 1 }}
+      <details class="wiki-lang-switch">
+        <summary aria-label="{{ i18n "lang.switch" }}">
+          <span class="wiki-lang-current">
+            {{ .Language.Label }}
+            <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true">
+              <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </span>
+        </summary>
+        <ul class="wiki-lang-menu" role="listbox">
+          {{ range .Site.Home.AllTranslations }}
+          <li role="option">
+            <a href="{{ .Permalink }}" hreflang="{{ .Language.Lang }}" lang="{{ .Language.Lang }}">
+              {{ .Language.Label }}
+            </a>
+          </li>
+          {{ end }}
+        </ul>
+      </details>
+      {{ end }}
+
+      {{/* Dark Mode Toggle */}}
+      <button
+        class="wiki-theme-toggle"
+        type="button"
+        aria-label="{{ i18n "theme.toggle" }}"
+        onclick="toggleDarkMode()"
+      >
+        <svg class="wiki-theme-icon-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="3" fill="currentColor"/>
+          <path d="M8 1v2M8 13v2M1 8h2M13 8h2M3.05 3.05l1.4 1.4M11.55 11.55l1.4 1.4M3.05 12.95l1.4-1.4M11.55 4.45l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <svg class="wiki-theme-icon-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M14 9.5A6.5 6.5 0 0 1 6.5 2a6.5 6.5 0 1 0 7.5 7.5z" fill="currentColor"/>
+        </svg>
+      </button>
+
+      {{/* Search */}}
+      {{ if .Site.Params.searchEnabled }}
+      <div class="wiki-search">
+        <svg class="wiki-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+        <input
+          type="search"
+          class="wiki-search-input"
+          placeholder="{{ i18n "search.placeholder" }}"
+          aria-label="{{ i18n "search.label" }}"
+          autocomplete="off"
+          spellcheck="false"
+          id="wiki-search-input"
+        >
+        <div class="wiki-search-results hidden" id="wiki-search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+      {{ end }}
+    </nav>
+  </div>
+
+  {{/* Mobile Menu Panel */}}
+  <div class="wiki-mobile-menu" id="wiki-mobile-menu" role="navigation" aria-label="Mobile navigation">
+    <div class="wiki-mobile-search">
+      <svg class="wiki-search-icon absolute left-3 top-1/2 -translate-y-1/2 text-wiki-gray-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="8"/>
+        <path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input
+        type="search"
+        class="wiki-mobile-search-input"
+        placeholder="{{ i18n "search.placeholder" }}"
+        aria-label="{{ i18n "search.label" }}"
+        autocomplete="off"
+        spellcheck="false"
+        id="wiki-mobile-search-input"
+      >
+      <div class="wiki-search-results hidden" id="wiki-mobile-search-results" role="listbox"></div>
+    </div>
+    <nav class="wiki-mobile-nav" aria-label="Mobile navigation links">
+      <a href="{{ .Site.BaseURL | default "/" }}" class="wiki-mobile-nav-link">{{ i18n "nav.home" }}</a>
+      {{ range .Site.Menus.main }}
+        <a href="{{ .URL }}" class="wiki-mobile-nav-link">{{ .Name }}</a>
+      {{ end }}
+    </nav>
+  </div>
+</header>
+
+{{/* Dark mode bootstrap script - runs before paint */}}
+<script>
+  (function() {
+    var KEY = 'wiki-theme';
+    var root = document.documentElement;
+
+    function applyTheme(theme) {
+      if (theme === 'dark') {
+        root.setAttribute('data-theme', 'dark');
+      } else if (theme === 'light') {
+        root.removeAttribute('data-theme');
+      } else {
+        // system preference
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        root.setAttribute('data-theme', prefersDark ? 'dark' : 'light');
+      }
+    }
+
+    // Read stored preference or default to system
+    try {
+      var stored = localStorage.getItem(KEY);
+      if (stored) {
+        applyTheme(stored);
+      } else {
+        applyTheme('system');
+      }
+    } catch (e) {
+      applyTheme('system');
+    }
+
+    // Update toggle button icons
+    document.addEventListener('DOMContentLoaded', function() {
+      updateThemeIcons();
+    });
+
+    function updateThemeIcons() {
+      var isDark = root.getAttribute('data-theme') === 'dark';
+      var lightIcons = document.querySelectorAll('.wiki-theme-icon-light');
+      var darkIcons = document.querySelectorAll('.wiki-theme-icon-dark');
+      lightIcons.forEach(function(el) { el.style.display = isDark ? 'none' : 'block'; });
+      darkIcons.forEach(function(el) { el.style.display = isDark ? 'block' : 'none'; });
+    }
+
+    // Expose for other scripts
+    window.WikiTheme = {
+      get: function() { return root.getAttribute('data-theme') || 'light'; },
+      set: function(theme) {
+        applyTheme(theme);
+        try { localStorage.setItem(KEY, theme); } catch (e) {}
+        updateThemeIcons();
+      },
+      toggle: function() {
+        var current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        var next = current === 'dark' ? 'light' : 'dark';
+        this.set(next);
+      }
+    };
+  })();
+</script>
+
+<script>
+  // Mobile menu toggle
+  function toggleMobileMenu() {
+    var menu = document.getElementById('wiki-mobile-menu');
+    var toggle = document.querySelector('.wiki-menu-toggle');
+    var openIcon = toggle.querySelector('.wiki-menu-icon-open');
+    var closeIcon = toggle.querySelector('.wiki-menu-icon-close');
+    var isOpen = menu.classList.contains('open');
+
+    if (isOpen) {
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      openIcon.classList.remove('hidden');
+      closeIcon.classList.add('hidden');
+    } else {
+      menu.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+      openIcon.classList.add('hidden');
+      closeIcon.classList.remove('hidden');
+    }
+  }
+
+  // Close mobile menu when clicking a link
+  document.addEventListener('DOMContentLoaded', function() {
+    var mobileMenu = document.getElementById('wiki-mobile-menu');
+    var links = mobileMenu.querySelectorAll('a');
+    links.forEach(function(link) {
+      link.addEventListener('click', function() {
+        mobileMenu.classList.remove('open');
+        var toggle = document.querySelector('.wiki-menu-toggle');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.querySelector('.wiki-menu-icon-open').classList.remove('hidden');
+        toggle.querySelector('.wiki-menu-icon-close').classList.add('hidden');
+      });
+    });
+  });
+</script>

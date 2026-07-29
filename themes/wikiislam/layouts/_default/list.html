@@ -1,0 +1,54 @@
+{{/*
+  List template for category/tag pages
+*/}}
+{{ define "main" }}
+<div class="wiki-list">
+  {{/* Section Header */}}
+  <header class="mb-8">
+    <h1 class="wiki-heading text-3xl font-bold text-wiki-gray-900 dark:text-white mb-2">
+      {{ .Title }}
+    </h1>
+    {{ with .Params.description }}
+    <p class="text-wiki-gray-600 dark:text-wiki-gray-400">{{ . }}</p>
+    {{ end }}
+  </header>
+
+  {{/* Articles Grid */}}
+  {{ $pages := .RegularPages }}
+  {{ if gt (len $pages) 0 }}
+  <div class="wiki-articles-grid grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {{ range $pages }}
+    {{ partial "article-card.html" . }}
+    {{ end }}
+  </div>
+
+  {{/* Pagination */}}
+  {{ if gt (len $pages) 12 }}
+  <nav class="mt-8 flex items-center justify-center gap-2" aria-label="Pagination">
+    {{ $paginator := .Paginate $pages 12 }}
+    {{ if $paginator.HasPrev }}
+    <a href="{{ $paginator.Prev.URL }}" class="px-3 py-1.5 rounded border border-wiki-gray-300 dark:border-wiki-gray-600 text-wiki-gray-700 dark:text-wiki-gray-300 hover:bg-wiki-gray-100 dark:hover:bg-wiki-gray-800">
+      {{ i18n "pagination.prev" }}
+    </a>
+    {{ end }}
+
+    {{ range $paginator.Pagers }}
+    {{ if eq . $paginator }}
+    <span class="px-3 py-1.5 rounded bg-wiki-primary-600 text-white">{{ .PageNumber }}</span>
+    {{ else }}
+    <a href="{{ .URL }}" class="px-3 py-1.5 rounded border border-wiki-gray-300 dark:border-wiki-gray-600 text-wiki-gray-700 dark:text-wiki-gray-300 hover:bg-wiki-gray-100 dark:hover:bg-wiki-gray-800">{{ .PageNumber }}</a>
+    {{ end }}
+    {{ end }}
+
+    {{ if $paginator.HasNext }}
+    <a href="{{ $paginator.Next.URL }}" class="px-3 py-1.5 rounded border border-wiki-gray-300 dark:border-wiki-gray-600 text-wiki-gray-700 dark:text-wiki-gray-300 hover:bg-wiki-gray-100 dark:hover:bg-wiki-gray-800">
+      {{ i18n "pagination.next" }}
+    </a>
+    {{ end }}
+  </nav>
+  {{ end }}
+  {{ else }}
+  <p class="text-center text-wiki-gray-500 dark:text-wiki-gray-400 py-12">{{ i18n "list.noArticles" }}</p>
+  {{ end }}
+</div>
+{{ end }}

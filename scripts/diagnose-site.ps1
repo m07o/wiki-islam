@@ -3,7 +3,7 @@
 # Reports broken routes, missing pages, 404s, missing assets, broken internal links.
 
 $ErrorActionPreference = 'Stop'
-$root = 'B:\for-programing\web-site\islamic-encyclopedia'
+$root = Split-Path $PSScriptRoot -Parent
 $hugo = "$root\.tools\hugo\hugo.exe"
 
 if (-not (Test-Path $hugo)) {

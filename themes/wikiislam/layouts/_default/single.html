@@ -1,0 +1,211 @@
+{{/*
+  Article page template (single.html)
+  Wikipedia-style layout with:
+  - Breadcrumb
+  - Title (EN + AR)
+  - Meta (categories, last updated)
+  - Infobox (float right on desktop)
+  - Table of Contents (sticky sidebar)
+  - Article content
+  - See Also
+  - Categories
+  - References
+*/}}
+{{ define "main" }}
+<article class="wiki-article" itemscope itemtype="https://schema.org/Article">
+  {{/* Breadcrumb */}}
+  <nav class="wiki-breadcrumb" aria-label="{{ i18n "breadcrumb.label" }}">
+    <a href="{{ .Site.BaseURL | default "/" }}">{{ i18n "breadcrumb.home" }}</a>
+    <span class="wiki-breadcrumb-separator" aria-hidden="true">
+      {{ if eq .Language.LanguageDirection "rtl" }}&#8249;{{ else }}&#8250;{{ end }}
+    </span>
+    {{ range .Ancestors }}
+      <a href="{{ .Permalink }}">{{ .LinkTitle }}</a>
+      <span class="wiki-breadcrumb-separator" aria-hidden="true">
+        {{ if eq .Language.LanguageDirection "rtl" }}&#8249;{{ else }}&#8250;{{ end }}
+      </span>
+    {{ end }}
+    <span class="wiki-breadcrumb-current">{{ .Title }}</span>
+  </nav>
+
+  {{/* Article Header */}}
+  <header class="wiki-article-header">
+    <h1 class="wiki-article-title" itemprop="headline">{{ .Title }}</h1>
+    {{ with .Params.titleAr }}
+    <p class="wiki-article-title-ar" dir="rtl">{{ . }}</p>
+    {{ end }}
+
+    {{/* Article Meta */}}
+    <div class="wiki-article-meta">
+      {{ with .Lastmod }}
+      <span class="wiki-article-meta-item">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+        {{ i18n "article.lastUpdated" }}: {{ .Format "January 2, 2006" }}
+      </span>
+      {{ end }}
+
+      {{ with .Params.categories }}
+      <span class="wiki-article-meta-item">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+          <line x1="7" y1="7" x2="7.01" y2="7.01"/>
+        </svg>
+        {{ i18n "article.categories" }}: {{ delimit . ", " }}
+      </span>
+      {{ end }}
+
+      {{ with .Params.tags }}
+      <span class="wiki-article-meta-item">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+          <line x1="7" y1="7" x2="7.01" y2="7.01"/>
+        </svg>
+        {{ i18n "article.tags" }}: {{ delimit . ", " }}
+      </span>
+      {{ end }}
+    </div>
+
+    <hr class="wiki-article-hr" />
+  </header>
+
+  <div class="wiki-article-body">
+    {{/* Main Content Column */}}
+    <div class="wiki-article-content" itemprop="articleBody">
+      {{/* Infobox */}}
+      {{ if .Params.infobox }}
+        {{ partial "infobox.html" . }}
+      {{ end }}
+
+      {{/* Lead/Description */}}
+      {{ with .Description }}
+      <p class="wiki-article-lead" itemprop="description">{{ . }}</p>
+      {{ end }}
+
+      {{/* Article Content */}}
+      {{ .Content }}
+
+      {{/* References */}}
+      {{ if not (findRE `<h2[^>]*id=["']References["']` .Content) }}
+      <section class="wiki-references" aria-labelledby="wiki-refs">
+        <h2 id="wiki-refs" class="wiki-references-title wiki-heading">{{ i18n "article.references" }}</h2>
+        <ol class="wiki-references-list">
+          {{ with .Params.references }}
+            {{ range . }}
+            <li>{{ . | safeHTML }}</li>
+            {{ end }}
+          {{ else }}
+            {{/* Default Islamic references */}}
+            <li>{{ i18n "article.ref.quran" }}</li>
+            <li>{{ i18n "article.ref.bukhari" }}</li>
+            <li>{{ i18n "article.ref.muslim" }}</li>
+            <li>{{ i18n "article.ref.ibnHisham" }}</li>
+            <li>{{ i18n "article.ref.tabari" }}</li>
+          {{ end }}
+        </ol>
+      </section>
+      {{ end }}
+
+      {{/* See Also */}}
+      {{ if .Params.seeAlso }}
+      <section class="wiki-see-also" aria-labelledby="wiki-see-also">
+        <h2 id="wiki-see-also" class="wiki-see-also-title wiki-heading">{{ i18n "article.seeAlso" }}</h2>
+        <div class="wiki-see-also-links">
+          {{ $site := .Site }}
+          {{ $lang := .Language.Lang }}
+          {{ range .Params.seeAlso }}
+            {{/* Try to find the page in the current language */}}
+            {{ $related := $site.GetPage (printf "/%s/wiki/%s/" $lang .) }}
+            {{ if $related }}
+            <a href="{{ $related.Permalink }}" class="wiki-see-also-link">{{ $related.Title }}</a>
+            {{ else }}
+            {{/* Fallback: try without language prefix */}}
+            {{ $related := $site.GetPage (printf "/wiki/%s/" .) }}
+            {{ if $related }}
+            <a href="{{ $related.Permalink }}" class="wiki-see-also-link">{{ $related.Title }}</a>
+            {{ else }}
+            <a href="{{ printf "/%s/wiki/%s/" $lang . | relLangURL }}" class="wiki-see-also-link">{{ . | humanize | title }}</a>
+            {{ end }}
+            {{ end }}
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
+
+      {{/* Categories */}}
+      {{ if .Params.categories }}
+      <section class="wiki-categories" aria-labelledby="wiki-categories">
+        <h2 id="wiki-categories" class="wiki-categories-title">{{ i18n "article.categories" }}</h2>
+        <div class="wiki-categories-list">
+          {{ $site := .Site }}
+          {{ range .Params.categories }}
+            {{ $catPage := $site.GetPage (printf "/categories/%s" (. | urlize)) }}
+            {{ if $catPage }}
+            <a href="{{ $catPage.Permalink }}" class="wiki-category-tag">{{ . }}</a>
+            {{ else }}
+            <span class="wiki-category-tag">{{ . }}</span>
+            {{ end }}
+          {{ end }}
+        </div>
+      </section>
+      {{ end }}
+    </div>
+
+    {{/* Sidebar - Table of Contents */}}
+    {{ if and .TableOfContents (ne .TableOfContents "<nav id=\"TableOfContents\"><ul></ul></nav>") }}
+    <aside class="wiki-aside" aria-label="{{ i18n "toc.label" }}">
+      <section class="wiki-toc-sticky" aria-labelledby="wiki-toc-label">
+        <div class="wiki-toc-header">
+          <h2 id="wiki-toc-label" class="wiki-aside-heading">{{ i18n "toc.title" }}</h2>
+          <button class="wiki-toc-toggle" aria-expanded="true" aria-controls="wiki-toc-content" onclick="toggleToc()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+        </div>
+        <div class="wiki-toc-content" id="wiki-toc-content">
+          {{ .TableOfContents }}
+        </div>
+      </section>
+    </aside>
+    {{ end }}
+  </div>
+</article>
+
+{{/* TOC Toggle Script */}}
+<script>
+  function toggleToc() {
+    var content = document.getElementById('wiki-toc-content');
+    var btn = document.querySelector('.wiki-toc-toggle');
+    if (content && btn) {
+      var isHidden = content.hasAttribute('hidden');
+      if (isHidden) {
+        content.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        content.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+  }
+
+  // Persist TOC state
+  document.addEventListener('DOMContentLoaded', function() {
+    var tocContent = document.getElementById('wiki-toc-content');
+    var btn = document.querySelector('.wiki-toc-toggle');
+    if (tocContent && btn) {
+      var saved = localStorage.getItem('wiki-toc-collapsed');
+      if (saved === 'true') {
+        tocContent.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      btn.addEventListener('click', function() {
+        var collapsed = tocContent.hasAttribute('hidden');
+        localStorage.setItem('wiki-toc-collapsed', collapsed.toString());
+      });
+    }
+  });
+</script>
+{{ end }}

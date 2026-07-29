@@ -1,0 +1,35 @@
+{{/*
+  Article Card partial - used in grids on homepage and category pages
+  Usage: {{ partial "article-card.html" . }}
+*/}}
+<article class="wiki-article-card group">
+  {{ with .Params.infobox.image }}
+  <a href="{{ $.Permalink }}" class="wiki-article-card-image block" aria-hidden="true">
+    <img src="{{ . }}" alt="{{ $.Title }}" loading="lazy" />
+  </a>
+  {{ end }}
+
+  <h2 class="wiki-article-card-title">
+    <a href="{{ .Permalink }}" class="no-underline">{{ .Title }}</a>
+  </h2>
+
+  {{ with .Params.titleAr }}
+  <p class="wiki-article-card-title-ar" dir="rtl">{{ . }}</p>
+  {{ end }}
+
+  {{ with .Description }}
+  <p class="wiki-article-card-summary">{{ . }}</p>
+  {{ else }}
+  {{ with .Summary }}
+  <p class="wiki-article-card-summary">{{ . | plainify | truncate 160 }}</p>
+  {{ end }}
+  {{ end }}
+
+  {{ if and .Params.categories (gt (len .Params.categories) 0) }}
+  <div class="wiki-article-card-categories" aria-label="Categories">
+    {{ range first 3 .Params.categories }}
+    <a href="{{ printf "/categories/%s" . | relLangURL }}" class="wiki-article-card-category">{{ . | humanize }}</a>
+    {{ end }}
+  </div>
+  {{ end }}
+</article>

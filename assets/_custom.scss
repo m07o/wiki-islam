@@ -2,7 +2,46 @@
 // Wikipedia-style visual overrides for hugo-book theme.
 
 // ============================================================
-// VARIABLES & THEME TOKENS
+// THEME OVERRIDES — `wiki-shell` class on theme's `<main>`
+// ============================================================
+// Hugo-book's `baseof.html` emits `<main class="container flex">`.
+// Our named defines can't change that — Hugo merges the theme's baseof
+// with our layouts' defines. So we re-style the theme container to match
+// our wiki-shell layout, and rename the inner `.book-page` / `.book-footer`
+// wrappers into our wiki-* equivalents.
+main.container.flex {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  min-height: 100vh;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  background-color: var(--wiki-bg);
+}
+
+main.container.flex > .book-page {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 0 2rem;
+}
+
+// Hide the theme's empty `<header class="book-header hidden">` so it
+// doesn't reserve space inside .book-page.
+main.container.flex > .book-page > header.book-header {
+  display: none !important;
+}
+
+// Pull our `<header class="wiki-topbar">` out of `.book-page` so it sits
+// at the body level above `<main>`. We can't change the DOM order via
+// CSS, but we can make the theme's empty header take up zero space and
+// let the wiki-topbar visually take the full top row by sticky
+// positioning itself above `<main>`. Since the wiki-topbar is currently
+// rendered INSIDE .book-page, we move it via JS — see `_custom.scss`
+// script tag at the bottom.
+
 // ============================================================
 
 // SCSS variables (used in calculations, not at runtime).
@@ -12,6 +51,7 @@ $wiki-max-width: 720px;
 $wiki-toc-width: 240px;
 $wiki-gap: 40px;
 $wiki-breakpoint: 900px;
+$wiki-sidebar-width: 260px;
 
 // CSS custom properties (read at runtime, swap on [data-theme]).
 :root {
@@ -143,14 +183,56 @@ sup { font-size: 0.75em; vertical-align: super; }
 
 // Left menu (from theme) — keep width similar
 .book-menu {
-  flex: 0 0 260px;
-  max-width: 260px;
+  flex: 0 0 $wiki-sidebar-width;
+  max-width: $wiki-sidebar-width;
   padding: 1.5rem 1rem;
   overflow-y: auto;
   border-right: 1px solid var(--wiki-border);
   background: var(--wiki-menu-bg);
   color: var(--wiki-text);
   .book-brand { margin-bottom: 1.5rem; }
+  // On narrow viewports the sidebar becomes a slide-in drawer controlled
+  // by the #menu-control checkbox in baseof.html. Hidden by default,
+  // revealed when checkbox is checked.
+  @media (max-width: $wiki-breakpoint) {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;  // works for both LTR and RTL
+    z-index: 200;
+    max-width: 85vw;
+    width: 320px;
+    height: 100vh;
+    transform: translateX(-100%);  // LTR: slide off to the left
+    transition: transform 0.25s ease-out;
+    box-shadow: 2px 0 8px var(--wiki-shadow);
+  }
+}
+
+// RTL variant: drawer slides off the right edge instead.
+[dir="rtl"] .book-menu {
+  @media (max-width: $wiki-breakpoint) {
+    transform: translateX(100%);
+  }
+}
+
+// Reveal the drawer when the checkbox is checked.
+#menu-control:checked ~ main .book-menu {
+  @media (max-width: $wiki-breakpoint) {
+    transform: translateX(0);
+  }
+}
+
+// Show an overlay scrim when the drawer is open.
+#menu-control:checked ~ main .book-menu-overlay {
+  @media (max-width: $wiki-breakpoint) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 150;
+    cursor: pointer;
+  }
 }
 
 .wiki-page {
@@ -158,7 +240,7 @@ sup { font-size: 0.75em; vertical-align: super; }
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 0;
+  padding: 0 0 2rem;  // space below article, before footer
 }
 
 // Remove theme's default article centering; we do our own
@@ -169,6 +251,28 @@ sup { font-size: 0.75em; vertical-align: super; }
 // ============================================================
 // TOP BAR (Wikipedia-style header)
 // ============================================================
+
+// Mobile hamburger toggle — only visible below the breakpoint.
+.wiki-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0 0.25rem;
+  border: 1px solid var(--wiki-border);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--wiki-text);
+  cursor: pointer;
+  flex-shrink: 0;
+  &:hover { background: var(--wiki-card-hover); }
+  @media (max-width: $wiki-breakpoint) {
+    display: inline-flex;
+  }
+}
+
 .wiki-topbar {
   background: var(--wiki-header-bg);
   border-bottom: 1px solid var(--wiki-border);
@@ -189,6 +293,11 @@ sup { font-size: 0.75em; vertical-align: super; }
   min-height: 56px;
   flex-wrap: nowrap;
   gap: 1rem;
+  // Allow shrinking on narrow viewports so nothing overflows.
+  @media (max-width: 720px) {
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+  }
 }
 
 .wiki-brand {
@@ -197,10 +306,13 @@ sup { font-size: 0.75em; vertical-align: super; }
   gap: 0.5rem;
   text-decoration: none;
   color: inherit;
-  flex-shrink: 0;
+  // Allow brand to shrink if actions + search need room.
+  flex-shrink: 1;
+  min-width: 0;
   .wiki-brand-logo {
     height: 32px;
     width: auto;
+    flex-shrink: 0;
   }
   .wiki-brand-mark { font-size: 1.5rem; }
   .wiki-brand-title {
@@ -210,14 +322,20 @@ sup { font-size: 0.75em; vertical-align: super; }
     letter-spacing: -0.02em;
     text-decoration: none;
     color: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     &:hover { text-decoration: none; }
   }
   .wiki-brand-tag {
     font-size: 0.8125rem;
     color: var(--wiki-text-soft);
     display: none;
-    @media (min-width: 900px) {
+    @media (min-width: 1100px) {  // was 900px — only show on very wide screens
       display: inline;
+    }
+    @media (max-width: 720px) {
+      display: none !important;
     }
   }
 }
@@ -227,7 +345,9 @@ sup { font-size: 0.75em; vertical-align: super; }
   align-items: center;
   gap: 0.5rem;
   flex-wrap: nowrap;
-  flex-shrink: 0;
+  // Allow actions group to shrink — search box is the flexible one.
+  flex-shrink: 1;
+  min-width: 0;
 }
 
 .wiki-topbar-actions {
@@ -384,14 +504,22 @@ sup { font-size: 0.75em; vertical-align: super; }
 // Search box (inherits theme's book-search)
 .wiki-search {
   position: relative;
+  width: 220px;
   max-width: 220px;
+  flex-shrink: 1;
+  min-width: 0;
   @media (max-width: 720px) {
-    max-width: 160px;
+    width: 140px;
+    max-width: 140px;
   }
 }
 .book-search {
   position: relative;
   max-width: 280px;
+  width: 100%;
+  // Fix: theme sets .hidden then removes it via inline JS which causes layout shift.
+  // We render the search visible from the start by overriding the initial state.
+  &:not(.hidden) { display: block; }
   #book-search-input {
     width: 100%;
     padding: 0.375rem 0.75rem;
@@ -401,6 +529,7 @@ sup { font-size: 0.75em; vertical-align: super; }
     font-size: 0.875rem;
     color: var(--wiki-text);
     background: var(--wiki-input-bg);
+    min-width: 0;
     &:focus {
       outline: none;
       border-color: var(--wiki-link);
@@ -613,6 +742,10 @@ sup { font-size: 0.75em; vertical-align: super; }
   &.wiki-card-grid--large {
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   }
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;  // single column on phones
+    gap: 1rem;
+  }
 }
 
 .wiki-card {
@@ -624,6 +757,9 @@ sup { font-size: 0.75em; vertical-align: super; }
   text-decoration: none;
   color: var(--wiki-text);
   transition: box-shadow 0.15s, border-color 0.15s;
+  // Prevent overflow if title/snippet is long.
+  min-width: 0;
+  overflow: hidden;
   &:hover {
     border-color: var(--wiki-link);
     box-shadow: 0 4px 12px var(--wiki-shadow);
@@ -636,12 +772,20 @@ sup { font-size: 0.75em; vertical-align: super; }
   font-weight: 600;
   margin: 0 0 0.5rem;
   color: var(--wiki-text);
+  // Allow long Arabic/Urdu titles to wrap, not overflow.
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 .wiki-card-snippet {
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--wiki-text-soft);
+  // Clamp to 4 lines so unequal content heights don't break the grid.
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .wiki-card-meta {
   display: inline-block;

@@ -1,0 +1,47 @@
+menu:
+  toggle: "تبديل القائمة"
+lang:
+  switch: "تغيير اللغة"
+theme:
+  toggle: "تبديل المظهر"
+search:
+  placeholder: "ابحث في المقالات... | Search articles..."
+  label: "بحث"
+breadcrumb:
+  home: "الرئيسية"
+article:
+  lastUpdated: "آخر تحديث"
+  readingTime: "وقت القراءة"
+  minutes: "دقيقة"
+  words: "كلمة"
+  references: "المراجع"
+  seeAlso: "انظر أيضاً"
+  categories: "التصنيفات"
+  tags: "الوسوم"
+toc:
+  title: "المحتويات"
+infobox:
+  label: "بطاقة المعلومات"
+  keyFigures: "أبرز الشخصيات"
+  primarySources: "المصادر الأساسية"
+  seeAlso: "انظر أيضاً"
+home:
+  stats: "إحصائيات"
+  articles: "مقالات"
+  categories: "تصنيفات"
+  languages: "لغات"
+  alwaysUpdated: "محدث دائماً"
+  freshContent: "محتوى جديد"
+list:
+  noArticles: "لا توجد مقالات في هذا التصنيف بعد"
+pagination:
+  prev: "السابق"
+  next: "التالي"
+footer:
+  privacy: "سياسة الخصوصية"
+  about: "من نحن"
+  contact: "اتصل بنا"
+  github: "GitHub"
+  disclaimer: "مشروع تعليمي. مصمم لدعم عدد غير محدود من المقالات."
+scroll:
+  top: "العودة للأعلى"

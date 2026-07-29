@@ -1,0 +1,111 @@
+{{/* Scripts partial - loads JS modules */}}
+{{/* Scroll to top button */}}
+<button class="wiki-scroll-top hidden" id="wiki-scroll-top" aria-label="{{ i18n "scroll.top" }}" onclick="scrollToTop()">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
+
+{{/* Scroll to top logic */}}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var scrollTopBtn = document.getElementById('wiki-scroll-top');
+    var showThreshold = 400;
+
+    function toggleScrollTop() {
+      if (window.scrollY > showThreshold) {
+        scrollTopBtn.classList.remove('hidden');
+        scrollTopBtn.classList.add('visible');
+      } else {
+        scrollTopBtn.classList.add('hidden');
+        scrollTopBtn.classList.remove('visible');
+      }
+    }
+
+    window.addEventListener('scroll', toggleScrollTop, { passive: true });
+    toggleScrollTop();
+
+    window.scrollToTop = function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  });
+</script>
+
+{{/* Smooth scroll for anchor links */}}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        var targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+
+        var target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          var headerHeight = document.querySelector('.wiki-topbar')?.offsetHeight || 0;
+          var targetPosition = target.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
+          window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+
+          // Update URL without jumping
+          history.pushState(null, '', targetId);
+        }
+      });
+    });
+  });
+</script>
+
+{{/* Table of Contents scroll spy */}}
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    var tocLinks = document.querySelectorAll('.wiki-toc a[href^="#"]');
+    var sections = [];
+    var currentActive = null;
+
+    // Map links to sections
+    tocLinks.forEach(function(link) {
+      var id = link.getAttribute('href').slice(1);
+      var section = document.getElementById(id);
+      if (section) {
+        sections.push({ id: id, element: section, link: link });
+      }
+    });
+
+    if (sections.length === 0) return;
+
+    function onScroll() {
+      var scrollPos = window.scrollY + 100; // offset for header
+      var activeSection = null;
+
+      for (var i = sections.length - 1; i >= 0; i--) {
+        var section = sections[i].element;
+        if (section.offsetTop <= scrollPos) {
+          activeSection = sections[i];
+          break;
+        }
+      }
+
+      if (activeSection && activeSection !== currentActive) {
+        if (currentActive) {
+          currentActive.link.classList.remove('font-semibold', 'text-wiki-primary-600', 'dark:text-wiki-primary-400');
+        }
+        activeSection.link.classList.add('font-semibold', 'text-wiki-primary-600', 'dark:text-wiki-primary-400');
+        currentActive = activeSection;
+      } else if (!activeSection && currentActive) {
+        currentActive.link.classList.remove('font-semibold', 'text-wiki-primary-600', 'dark:text-wiki-primary-400');
+        currentActive = null;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  });
+</script>
+
+{{/* Dark mode toggle - called from header */}}
+<script>
+  function toggleDarkMode() {
+    if (window.WikiTheme) {
+      window.WikiTheme.toggle();
+    }
+  }
+</script>

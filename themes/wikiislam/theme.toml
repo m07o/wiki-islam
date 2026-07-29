@@ -1,0 +1,16 @@
+name = "WikiIslam"
+license = "MIT"
+licenselink = "https://github.com/yourusername/wikiislam/blob/main/LICENSE"
+description = "A Wikipedia-style Islamic encyclopedia theme for Hugo with modern design, dark mode, RTL support, and client-side search."
+homepage = "https://github.com/yourusername/wikiislam"
+tags = ["wiki", "encyclopedia", "islamic", "dark-mode", "rtl", "multilingual", "search"]
+features = ["dark-mode", "rtl", "search", "toc", "responsive", "multilingual"]
+minVersion = "0.120.0"
+
+[author]
+  name = "WikiIslam Team"
+  homepage = "https://wikiislam.example.com"
+
+[original]
+  name = "Hugo Book Theme"
+  homepage = "https://github.com/alex-shpak/hugo-book"

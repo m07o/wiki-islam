@@ -17,3 +17,6 @@ hugo_build.lock
 # OS
 .DS_Store
 Thumbs.db
+
+# Audit screenshots (HTML evidence for overlap/layout checks — generated, not source)
+gui-test-screenshots/

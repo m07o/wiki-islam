@@ -1,105 +1,78 @@
-baseURL = "http://localhost:1313/islamic-encyclopedia/"
+baseURL = "http://localhost:1313/"
 defaultContentLanguage = "ar"
-title = "موسوعة الإسلام"
-theme = "hugo-book"
+defaultContentLanguageInSubdir = true
+title = "WikiIslam"
+theme = "wikiislam"
 
 # ----------------------------------------------------------------------------
 # Site params
 # ----------------------------------------------------------------------------
 [params]
-  BookAuthor = "موسوعة الإسلام"
-  BookDescription = "موسوعة شاملة عن الإسلام - بدايات الإسلام، السيرة النبوية، القرآن، الخلفاء، الفتوحات، والعلوم الشرعية"
-  BookRepo = "https://github.com/yourusername/islamic-encyclopedia"
-  BookEditPath = "edit/main/content"
-  BookComments = false
-  BookSearch = true
-  BookToC = true
-  BookSection = "*"
-  BookMenuBundle = "/menu"
-  BookContentType = "docs"
-  BookPageRef = "ref"
-  BookIcon = "📚"
-  BookLogo = "/images/logo.svg"
-  # SVG favicon — modern browsers render it directly and the file is plain-text in git.
-  # If a .ico is required later, generate one via `magick convert favicon.svg favicon.ico`.
-  BookFavicon = "/images/favicon.svg"
-  BookTheme = "light"
-  # Five languages per docs/POLICY_PARALLEL_CONTENT.md sec. 2
-  BookLanguages = ["ar", "en", "fr", "id", "ur"]
-  # SEO: index, follow by default. Page-level `robotsNoIndex` front-matter overrides.
-  BookRobots = "index, follow"
-  DefaultLanguage = "ar"
-  ShowReadingTime = true
-  ShowWordCount = true
-  ShowLastMod = true
-  ShowTableOfContents = true
-  TableOfContentsMinLevel = 2
-  TableOfContentsMaxLevel = 4
+  # Site identity
+  siteName = "WikiIslam"
+  siteTagline = "The Free Islamic Encyclopedia"
+  siteTaglineAr = "الموسوعة الإسلامية الحرة"
+  siteDescription = "A comprehensive encyclopedia about Islam, its history, practices, and culture."
+  siteDescriptionAr = "موسوعة شاملة عن الإسلام، تاريخه، ممارساته، وثقافته."
+  
+  # Repository for edit links
+  repoURL = "https://github.com/yourusername/wikiislam"
+  editPath = "edit/main/content"
+  
+  # Search
+  searchEnabled = true
+  
+  # Table of Contents
+  tocEnabled = true
+  tocMinLevel = 2
+  tocMaxLevel = 4
+  
+  # Reading time
+  showReadingTime = true
+  showWordCount = true
+  showLastMod = true
+  
+  # Logo & Favicon
+  logo = "/images/logo.svg"
+  favicon = "/images/favicon.svg"
+  
+  # Theme default
+  defaultTheme = "system" # light, dark, system
+  
+  # Social
+  twitterHandle = "@wikiislam"
+  
+  # Analytics (optional)
+  # googleAnalytics = "G-XXXXXXXXXX"
 
 # ----------------------------------------------------------------------------
-# Languages — locale / label / direction replace the deprecated
-#   languageCode / languageName / languageDirection keys (Hugo >= 0.158.0).
+# Languages — Arabic (RTL) + English (LTR)
 # ----------------------------------------------------------------------------
 [languages]
   [languages.ar]
-    locale   = "ar"
-    label    = "العربية"
-    weight   = 1
+    locale = "ar"
+    label = "العربية"
+    weight = 1
     contentDir = "content/ar"
-    direction  = "rtl"
-    title    = "موسوعة الإسلام"
+    direction = "rtl"
+    title = "WikiIslam - الموسوعة الإسلامية الحرة"
     [languages.ar.params]
-      BookAuthor      = "موسوعة الإسلام"
-      BookDescription = "موسوعة شاملة عن الإسلام"
-      BookRepo        = "https://github.com/yourusername/islamic-encyclopedia"
+      siteName = "WikiIslam"
+      siteTagline = "الموسوعة الإسلامية الحرة"
+      siteDescription = "موسوعة شاملة عن الإسلام"
+      repoURL = "https://github.com/yourusername/wikiislam"
 
   [languages.en]
-    locale   = "en"
-    label    = "English"
-    weight   = 2
+    locale = "en"
+    label = "English"
+    weight = 2
     contentDir = "content/en"
-    direction  = "ltr"
-    title    = "Islamic Encyclopedia"
+    direction = "ltr"
+    title = "WikiIslam - The Free Islamic Encyclopedia"
     [languages.en.params]
-      BookAuthor      = "Islamic Encyclopedia"
-      BookDescription = "Comprehensive encyclopedia about Islam"
-      BookRepo        = "https://github.com/yourusername/islamic-encyclopedia"
-
-  [languages.fr]
-    locale   = "fr"
-    label    = "Français"
-    weight   = 3
-    contentDir = "content/fr"
-    direction  = "ltr"
-    title    = "Encyclopédie de l'Islam"
-    [languages.fr.params]
-      BookAuthor      = "Encyclopédie de l'Islam"
-      BookDescription = "Encyclopédie complète sur l'Islam"
-      BookRepo        = "https://github.com/yourusername/islamic-encyclopedia"
-
-  [languages.id]
-    locale   = "id"
-    label    = "Bahasa Indonesia"
-    weight   = 4
-    contentDir = "content/id"
-    direction  = "ltr"
-    title    = "Ensiklopedia Islam"
-    [languages.id.params]
-      BookAuthor      = "Ensiklopedia Islam"
-      BookDescription = "Ensiklopedia lengkap tentang Islam"
-      BookRepo        = "https://github.com/yourusername/islamic-encyclopedia"
-
-  [languages.ur]
-    locale   = "ur"
-    label    = "اردو"
-    weight   = 5
-    contentDir = "content/ur"
-    direction  = "rtl"
-    title    = "اسلامی انسائیکلوپیڈیا"
-    [languages.ur.params]
-      BookAuthor      = "اسلامی انسائیکلوپیڈیا"
-      BookDescription = "اسلام کے بارے میں مکمل انسائیکلوپیڈیا"
-      BookRepo        = "https://github.com/yourusername/islamic-encyclopedia"
+      siteName = "WikiIslam"
+      siteTagline = "The Free Islamic Encyclopedia"
+      siteDescription = "Comprehensive encyclopedia about Islam"
 
 # ----------------------------------------------------------------------------
 # Markup
@@ -119,39 +92,68 @@ theme = "hugo-book"
     lineNumbersInTable = true
     noClasses = false
     style = "github"
+  [markup.goldmark.extensions]
+    definitionList = true
+    footnote = true
+    linkify = true
+    strikethrough = true
+    table = true
+    taskList = true
+    typographer = true
 
 # ----------------------------------------------------------------------------
-# Outputs — RSS + JSON are required for hugo-book search index.
+# Outputs — RSS + JSON for search index
 # ----------------------------------------------------------------------------
 [outputs]
-  home  = ["HTML", "RSS", "JSON"]
-  page  = ["HTML"]
+  home = ["HTML", "RSS", "JSON"]
+  page = ["HTML"]
   section = ["HTML", "RSS"]
 
 # ----------------------------------------------------------------------------
-# Taxonomies / sitemap / build
+# Taxonomies
 # ----------------------------------------------------------------------------
 [taxonomies]
   category = "categories"
-  tag      = "tags"
-  author   = "authors"
+  tag = "tags"
+  author = "authors"
 
+# ----------------------------------------------------------------------------
+# Sitemap
+# ----------------------------------------------------------------------------
 [sitemap]
   changefreq = "weekly"
   priority   = 0.7
   filename   = "sitemap.xml"
 
-[build]
-  writeStats              = true
-  useResourceCacheWhen    = "fallback"
+# ----------------------------------------------------------------------------
+# Permalinks
+# ----------------------------------------------------------------------------
+[permalinks]
+  docs = "/docs/:slug/"
 
 # ----------------------------------------------------------------------------
-# Exclude unused theme static assets from the build output.
-# Saves ~4.8 MB of dead weight (mermaid.min.js, katex/, asciinema/)
-# that the theme ships but this site never references.
-# Hugo's `ignoreFiles` filters content files; for static assets we use
-# a post-build cleanup (`scripts/clean-output.ps1`) instead, because Hugo
-# copies theme static/ files unconditionally when no project file shadows
-# them.
+# Build
 # ----------------------------------------------------------------------------
-ignoreFiles = ["mermaid.min.js", "^katex/", "^asciinema/"]
+[build]
+  writeStats = true
+  useResourceCacheWhen = "fallback"
+
+# ----------------------------------------------------------------------------
+# Image processing
+# ----------------------------------------------------------------------------
+[imaging]
+  quality = 85
+  resampleFilter = "Lanczos"
+  anchor = "smart"
+
+# ----------------------------------------------------------------------------
+# Security
+# ----------------------------------------------------------------------------
+[security]
+  [security.exec]
+    allow = ["^dart-sass-embedded$", "^go$", "^npx$", "^postcss$"]
+
+# ----------------------------------------------------------------------------
+# Ignore files
+# ----------------------------------------------------------------------------
+ignoreFiles = ["\\.git", "\\.github", "node_modules", "\\.DS_Store", "Thumbs\\.db"]

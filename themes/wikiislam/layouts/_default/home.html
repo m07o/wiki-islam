@@ -1,0 +1,154 @@
+{{/*
+  Homepage template (home.html)
+  - Hero section with logo, tagline, description
+  - Stats cards
+  - Featured article
+  - Articles grid
+  - Categories grid
+  - Quick navigation buttons
+*/}}
+{{ define "main" }}
+<div class="wiki-home">
+  {{/* Hero Section */}}
+  <section class="wiki-hero" aria-labelledby="hero-title">
+    <div class="wiki-hero-logo" aria-hidden="true">
+      <svg class="h-10 w-10 text-wiki-primary-600 dark:text-wiki-primary-400" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+      </svg>
+    </div>
+    <h1 id="hero-title" class="wiki-hero-title">{{ .Site.Params.siteName | default "WikiIslam" }}</h1>
+    <p class="wiki-hero-subtitle">{{ .Site.Params.siteTaglineAr | default "الموسوعة الإسلامية الحرة" }}</p>
+    <p class="wiki-hero-description">{{ .Site.Params.siteDescription | default "A comprehensive encyclopedia about Islam, its history, practices, and culture." }}</p>
+  </section>
+
+  {{/* Stats Cards */}}
+  {{ $articles := where .Site.RegularPages "Type" "docs" }}
+  {{ $categories := .Site.Taxonomies.categories }}
+  <section class="wiki-stats" aria-labelledby="stats-title">
+    <h2 id="stats-title" class="sr-only">{{ i18n "home.stats" }}</h2>
+    <div class="wiki-stat-card">
+      <div class="wiki-stat-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+      </div>
+      <p class="wiki-stat-value">{{ len $articles }}</p>
+      <p class="wiki-stat-label">{{ i18n "home.articles" }}</p>
+    </div>
+    <div class="wiki-stat-card">
+      <div class="wiki-stat-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+        </svg>
+      </div>
+      <p class="wiki-stat-value">{{ len $categories }}</p>
+      <p class="wiki-stat-label">{{ i18n "home.categories" }}</p>
+    </div>
+    <div class="wiki-stat-card">
+      <div class="wiki-stat-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+      </div>
+      <p class="wiki-stat-value">{{ len .Site.Home.AllTranslations }}</p>
+      <p class="wiki-stat-label">{{ i18n "home.languages" }}</p>
+    </div>
+    <div class="wiki-stat-card">
+      <div class="wiki-stat-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+      </div>
+      <p class="wiki-stat-value">{{ i18n "home.alwaysUpdated" }}</p>
+      <p class="wiki-stat-label">{{ i18n "home.freshContent" }}</p>
+    </div>
+  </section>
+
+  {{/* Featured Article */}}
+  {{ $featured := .Site.GetPage "/docs/islam" }}
+  {{ if $featured }}
+  <section class="wiki-featured" aria-labelledby="featured-title">
+    <h2 id="featured-title" class="wiki-featured-title">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+      </svg>
+      {{ i18n "home.featuredArticle" }}
+    </h2>
+    <a href="{{ $featured.Permalink }}" class="wiki-featured-card" aria-label="{{ i18n "home.readFeatured" }} {{ $featured.Title }}">
+      <div class="wiki-featured-content">
+        {{ with $featured.Params.infobox.image }}
+        <div class="wiki-featured-image">
+          <img src="{{ . }}" alt="{{ $featured.Params.infobox.imageCaption | default $featured.Title }}" loading="lazy" />
+        </div>
+        {{ end }}
+        <div class="wiki-featured-body">
+          <h3 class="wiki-featured-title">{{ $featured.Title }}</h3>
+          {{ with $featured.Params.titleAr }}
+          <p class="wiki-featured-title-ar" dir="rtl">{{ . }}</p>
+          {{ end }}
+          <p class="wiki-featured-summary">{{ $featured.Description | default $featured.Summary | plainify | truncate 200 }}</p>
+          <span class="wiki-featured-readmore">{{ i18n "home.readMore" }} →</span>
+        </div>
+      </div>
+    </a>
+  </section>
+  {{ end }}
+
+  {{/* All Articles Grid */}}
+  <section class="wiki-articles" aria-labelledby="articles-title">
+    <h2 id="articles-title" class="wiki-articles-title">{{ i18n "home.allArticles" }}</h2>
+    <div class="wiki-articles-grid">
+      {{ range first 12 $articles }}
+      {{ partial "article-card.html" . }}
+      {{ end }}
+    </div>
+  </section>
+
+  {{/* Categories Grid */}}
+  <section class="wiki-categories-section" aria-labelledby="categories-title">
+    <h2 id="categories-title" class="wiki-categories-title">{{ i18n "home.categories" }}</h2>
+    <div class="wiki-categories-grid">
+      {{ range $categories }}
+      <a href="{{ .Page.Permalink }}" class="wiki-category-card">
+        <span class="wiki-category-name">{{ .Page.LinkTitle }}</span>
+        {{ with .Page.Params.titleAr }}
+        <span class="wiki-category-name-ar" dir="rtl">{{ . }}</span>
+        {{ end }}
+      </a>
+      {{ end }}
+    </div>
+  </section>
+
+  {{/* Quick Navigation */}}
+  <section class="wiki-quick-nav" aria-labelledby="quicknav-title">
+    <h2 id="quicknav-title" class="wiki-quick-nav-title">{{ i18n "home.quickNav" }}</h2>
+    <div class="wiki-quick-nav-links">
+      {{/* Key articles for quick nav - try to get specific pages */}}
+      {{ $keyPages := slice }}
+      {{ with .Site.GetPage "/docs/islam" }}{{ $keyPages = $keyPages | append . }}{{ end }}
+      {{ with .Site.GetPage "/docs/quran" }}{{ $keyPages = $keyPages | append . }}{{ end }}
+      {{ with .Site.GetPage "/docs/muhammad" }}{{ $keyPages = $keyPages | append . }}{{ end }}
+      {{ with .Site.GetPage "/docs/hajj" }}{{ $keyPages = $keyPages | append . }}{{ end }}
+      {{ with .Site.GetPage "/docs/ramadan" }}{{ $keyPages = $keyPages | append . }}{{ end }}
+      {{ with .Site.GetPage "/docs/mecca" }}{{ $keyPages = $keyPages | append . }}{{ end }}
+      {{ with .Site.GetPage "/docs/salah" }}{{ $keyPages = $keyPages | append . }}{{ end }}
+
+      {{ range first 8 $keyPages }}
+      <a href="{{ .Permalink }}" class="wiki-quick-nav-link" aria-label="{{ .Title }}">
+        <span class="wiki-quick-nav-emoji" aria-hidden="true">{{ .Params.emoji | default "📖" }}</span>
+        <span class="wiki-quick-nav-label">{{ .Title }}</span>
+        {{ with .Params.titleAr }}
+        <span class="wiki-quick-nav-label-ar" dir="rtl">{{ . }}</span>
+        {{ end }}
+      </a>
+      {{ end }}
+    </div>
+  </section>
+</div>
+{{ end }}

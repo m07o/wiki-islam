@@ -1,0 +1,53 @@
+breadcrumb:
+  label: "Breadcrumb"
+  home: "Home"
+article:
+  lastUpdated: "Last updated"
+  readingTime: "Reading time"
+  minutes: "min"
+  words: "words"
+  categories: "Categories"
+  tags: "Tags"
+  seeAlso: "See Also"
+  references: "References"
+  ref:
+    quran: "The Holy Quran"
+    bukhari: "Sahih al-Bukhari"
+    muslim: "Sahih Muslim"
+    ibnHisham: "Sirat Ibn Hisham"
+    tabari: "History of al-Tabari"
+toc:
+  title: "Contents"
+  label: "Table of contents"
+infobox:
+  label: "Infobox"
+  keyFigures: "Key Figures"
+home:
+  stats: "Statistics"
+  articles: "Articles"
+  categories: "Categories"
+  languages: "Languages"
+  alwaysUpdated: "Always Updated"
+  freshContent: "Fresh Content"
+  featuredArticle: "Featured Article"
+  allArticles: "All Articles"
+  readMore: "Read More"
+  readFeatured: "Read Featured Article"
+  quickNav: "Quick Navigation"
+footer:
+  privacy: "Privacy Policy"
+  about: "About"
+  contact: "Contact"
+  github: "GitHub"
+  disclaimer: "This is an educational project. Designed to support unlimited articles."
+menu:
+  toggle: "Toggle navigation menu"
+lang:
+  switch: "Change language"
+theme:
+  toggle: "Toggle theme"
+search:
+  placeholder: "Search articles... | ابحث..."
+  label: "Search"
+scroll:
+  top: "Scroll to top"

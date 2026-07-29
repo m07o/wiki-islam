@@ -1,0 +1,92 @@
+{{/*
+  Infobox Partial - Wikipedia-style infobox
+  Reads from .Params.infobox frontmatter
+*/}}
+{{ $infobox := .Params.infobox }}
+{{ if $infobox }}
+<aside class="wiki-infobox" aria-label="{{ i18n "infobox.label" }}">
+  <table class="wiki-infobox-table">
+    {{/* Image */}}
+    {{ with $infobox.image }}
+    <tr class="wiki-infobox-image">
+      <td colspan="2">
+        <img src="{{ . }}" alt="{{ $infobox.imageCaption | default $.Title }}" loading="lazy" />
+      </td>
+    </tr>
+    {{ with $infobox.imageCaption }}
+    <tr class="wiki-infobox-caption">
+      <td colspan="2"><small>{{ . }}</small></td>
+    </tr>
+    {{ end }}
+    {{ end }}
+
+    {{/* Title */}}
+    {{ with $infobox.title }}
+    <tr class="wiki-infobox-header">
+      <td colspan="2"><strong class="wiki-infobox-title">{{ . }}</strong></td>
+    </tr>
+    {{ end }}
+    {{ with $infobox.titleAr }}
+    <tr class="wiki-infobox-header">
+      <td colspan="2"><small class="wiki-infobox-title-ar" dir="rtl">{{ . }}</small></td>
+    </tr>
+    {{ end }}
+
+    {{/* Rows */}}
+    {{ with $infobox.rows }}
+    {{ range . }}
+    <tr class="wiki-infobox-row">
+      <th scope="row" class="wiki-infobox-key">{{ .label }}</th>
+      <td class="wiki-infobox-val{{ if .highlight }} wiki-infobox-val-highlight{{ end }}">
+        {{ .value | safeHTML }}
+      </td>
+    </tr>
+    {{ end }}
+    {{ end }}
+
+    {{/* Key Figures */}}
+    {{ with $infobox.keyFigures }}
+    <tr class="wiki-infobox-row">
+      <th scope="row" class="wiki-infobox-key">{{ i18n "infobox.keyFigures" }}</th>
+      <td class="wiki-infobox-val">
+        <ul class="wiki-infobox-list">
+          {{ range . }}<li>{{ . | safeHTML }}</li>{{ end }}
+        </ul>
+      </td>
+    </tr>
+    {{ end }}
+
+    {{/* Primary Sources */}}
+    {{ with $infobox.primarySources }}
+    <tr class="wiki-infobox-row">
+      <th scope="row" class="wiki-infobox-key">{{ i18n "infobox.primarySources" }}</th>
+      <td class="wiki-infobox-val">
+        <ul class="wiki-infobox-list">
+          {{ range . }}<li>{{ . | safeHTML }}</li>{{ end }}
+        </ul>
+      </td>
+    </tr>
+    {{ end }}
+
+    {{/* See Also in Infobox */}}
+    {{ with $infobox.seeAlso }}
+    <tr class="wiki-infobox-row">
+      <th scope="row" class="wiki-infobox-key">{{ i18n "infobox.seeAlso" }}</th>
+      <td class="wiki-infobox-val">
+        <ul class="wiki-infobox-list">
+          {{ range . }}
+          <li>
+            {{ if reflect.IsMap . }}
+              {{ with .ref }}<a href="{{ . }}">{{ else }}<a href="#">{{ end }}{{ .name | default "—" }}</a>
+            {{ else }}
+              {{ . | safeHTML }}
+            {{ end }}
+          </li>
+          {{ end }}
+        </ul>
+      </td>
+    </tr>
+    {{ end }}
+  </table>
+</aside>
+{{ end }}

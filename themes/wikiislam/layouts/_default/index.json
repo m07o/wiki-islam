@@ -1,0 +1,15 @@
+[
+{{ range $index, $page := where .Site.RegularPages "Type" "docs" }}
+{{ if $index }},{{ end }}
+{
+  "title": {{ $page.Title | jsonify }},
+  "titleAr": {{ $page.Params.titleAr | default "" | jsonify }},
+  "summary": {{ $page.Description | default $page.Summary | plainify | jsonify }},
+  "content": {{ $page.Content | plainify | jsonify }},
+  "permalink": {{ $page.Permalink | jsonify }},
+  "categories": {{ $page.Params.categories | default slice | jsonify }},
+  "tags": {{ $page.Params.tags | default slice | jsonify }},
+  "lang": {{ $page.Lang | jsonify }}
+}
+{{ end }}
+]

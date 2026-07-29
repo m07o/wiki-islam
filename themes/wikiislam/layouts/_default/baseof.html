@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ .Lang }}" dir="{{ .Language.LanguageDirection | default "ltr" }}" class="{{ if eq .Language.LanguageDirection "rtl" }}rtl{{ end }}">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body class="wiki-body min-h-screen flex flex-col" data-theme="{{ .Site.Params.defaultTheme | default "system" }}">
+  {{ partial "header.html" . }}
+
+  <main class="wiki-main flex-1">
+    <div class="wiki-shell mx-auto max-w-7xl px-4 py-6">
+      {{ block "main" . }}
+        {{ .Content }}
+      {{ end }}
+    </div>
+  </main>
+
+  {{ partial "footer.html" . }}
+
+  {{ partial "scripts.html" . }}
+
+  {{ if .Site.Params.searchEnabled }}
+    <script defer src="{{ "js/search.js" | relURL }}" data-search-index="{{ "index.json" | relURL }}"></script>
+  {{ end }}
+</body>
+</html>
